@@ -44,11 +44,12 @@ function isogen.probe_position(min, max, pos, ipos, list, get_node, skip_alpha)
     while vector.in_area(pos, min, max) do
         local node = get_node(pos)
         local color = isogen.get_color(node)
-        if color then
+        if color and color.a ~= 0 then
+            -- visible node
             local rel_pos = vector.subtract(pos, min)
             local rel_max = vector.subtract(max, min)
             local order =
-                (rel_pos.y * (rel_max.x * rel_max.z)) +
+                (rel_pos.y * (rel_max.x + rel_max.z + 1)) +
                 (rel_max.x - rel_pos.x) +
                 (rel_max.z - rel_pos.z)
 

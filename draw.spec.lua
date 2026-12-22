@@ -22,12 +22,20 @@ mtt.register("draw", function(callback)
     assert(node.name ~= "ignore")
 
     local png = isogen.draw(pos1, pos2, {
-        side_len = 48
+        cube_len = 48
     })
     local path = minetest.get_worldpath() .. "/test_draw.png"
     minetest.safe_file_write(path, png)
 
     print("png saved: " .. #png .. " bytes")
 
+    callback()
+end)
+
+mtt.register("draw does not modify opts", function(callback)
+    local opts = {}
+    isogen.draw(pos1, pos2, opts)
+    isogen.draw_map(pos1, pos2, opts)
+    assert(next(opts) == nil)
     callback()
 end)

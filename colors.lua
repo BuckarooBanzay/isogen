@@ -47,11 +47,32 @@ local function parse_palette(name)
     end
 end
 
+-- converts any ColorSpec to {r,g,b,a}, returns nil if invalid
+local function normalize_color(spec)
+    if type(spec) == "table" and tonumber(spec.r) and tonumber(spec.g) and tonumber(spec.b) then
+        return { r=tonumber(spec.r), g=tonumber(spec.g), b=tonumber(spec.b), a=tonumber(spec.a) }
+    end
+    if type(spec) ~= "string" and type(spec) ~= "number" then
+        return
+    end
+
+    local bytes = minetest.colorspec_to_bytes(spec)
+    if bytes then
+        local r, g, b, a = bytes:byte(1, 4)
+        return { r=r, g=g, b=b, a=a }
+    end
+end
+
 local function parse_mapcolors()
     for name, def in pairs(minetest.registered_nodes) do
         -- mapcolor attribute
         if def.mapcolor then
-            node_colors[name] = def.mapcolor
+            local color = normalize_color(def.mapcolor)
+            if color then
+                node_colors[name] = color
+            else
+                minetest.log("warning", "[isogen] ignoring invalid mapcolor of node '" .. name .. "'")
+            end
         end
 
         -- unifieddyes palette
@@ -78,7 +99,9 @@ local function init()
 
     -- check for world-specific colors.txt file
     local world_colors_filename = minetest.get_worldpath() .. "/colors.txt"
-    if io.open(world_colors_filename) then
+    local world_colors_file = io.open(world_colors_filename)
+    if world_colors_file then
+        world_colors_file:close()
         parse_file(world_colors_filename)
     end
 
@@ -114,4 +137,8 @@ function isogen.get_color(node)
         return node_colors[node.name]
     end
 
+    if palette_colors[node.name] then
+        -- param2 is zero or not set and there is no simple color, use the first palette entry
+        return palette_colors[node.name][1]
+    end
 end

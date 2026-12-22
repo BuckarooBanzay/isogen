@@ -9,16 +9,9 @@ worldedit.register_command("isogen", {
     end,
     func = function(name, filename)
         local pos1, pos2 = worldedit.pos1[name], worldedit.pos2[name]
-        if not filename or filename == "" then
-            return false, "please specify a filename"
-        end
-
-        minetest.load_area(pos1, pos2)
-        local png = isogen.draw(pos1, pos2)
-        local path = minetest.get_worldpath() .. "/" .. filename .. ".png"
-        minetest.safe_file_write(path, png)
-
-        return true, "png saved: " .. #png .. " bytes"
+        return isogen.save_png(filename, function()
+            return isogen.draw(pos1, pos2)
+        end)
     end
 })
 
@@ -32,15 +25,8 @@ worldedit.register_command("isogen_map", {
     end,
     func = function(name, filename)
         local pos1, pos2 = worldedit.pos1[name], worldedit.pos2[name]
-        if not filename or filename == "" then
-            return false, "please specify a filename"
-        end
-
-        minetest.load_area(pos1, pos2)
-        local png = isogen.draw_map(pos1, pos2)
-        local path = minetest.get_worldpath() .. "/" .. filename .. ".png"
-        minetest.safe_file_write(path, png)
-
-        return true, "png saved: " .. #png .. " bytes"
+        return isogen.save_png(filename, function()
+            return isogen.draw_map(pos1, pos2)
+        end)
     end
 })
