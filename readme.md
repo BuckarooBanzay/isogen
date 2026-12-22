@@ -16,10 +16,19 @@ Generate isometric images from ingame builds
 
 If the `worldedit` mod is present you can use the following commands to render the current we-region to a png-file in the world-directory:
 
-* `//isogen [filename]` renders an isometric image
-* `//isogen_map [filename]` renders a top-down map
+* `//isogen <filename> [rotation]` renders an isometric image
+* `//isogen_map <filename> [rotation]` renders a top-down map
 
 The filename is specified without the `.png` extension and can only contain letters, digits, `_`, `-` and `.`
+
+The optional rotation is one of the following values:
+
+| rotation    | `//isogen`: view direction | `//isogen_map`: top of the image |
+|-------------|----------------------------|----------------------------------|
+| 0 (default) | north-east                 | south                            |
+| 90          | south-east                 | west                             |
+| 180         | south-west                 | north                            |
+| 270         | north-west                 | east                             |
 
 **NOTE**: larger regions require more memory and block the server while rendering, see the limits below
 
@@ -49,6 +58,7 @@ Example:
 local pos1 = vector.new(0,0,0)
 local pos2 = vector.new(16,16,16) -- NOTE: larger regions require more memory
 local opts = { -- optional
+    rotation = 0, -- optional: 0, 90, 180 or 270 degrees, see: "Commands"
     cube_len = 24, -- optional: multiple of 4 and greater than 4 pixels
     enable_transparency = false, -- optional/experimental: enable transparency
     get_node = my_get_node -- optional: custom get_node(pos) function, reads from the map with a voxelmanip if not set
@@ -69,6 +79,7 @@ Example:
 local pos1 = vector.new(0,0,0)
 local pos2 = vector.new(16,16,16) -- NOTE: larger regions require more memory
 local opts = { -- optional
+    rotation = 0, -- optional: 0, 90, 180 or 270 degrees, see: "Commands"
     get_node = my_get_node -- optional: custom get_node(pos) function, reads from the map with a voxelmanip if not set
 }
 

@@ -2,6 +2,7 @@ isogen = {}
 
 local MP = minetest.get_modpath("isogen")
 dofile(MP.."/common.lua")
+dofile(MP.."/rotate.lua")
 dofile(MP.."/colors.lua")
 dofile(MP.."/voxelmanip.lua")
 dofile(MP.."/limits.lua")
@@ -17,6 +18,7 @@ end
 
 if minetest.get_modpath("mtt") and mtt.enabled then
     dofile(MP.."/common.spec.lua")
+    dofile(MP.."/rotate.spec.lua")
     dofile(MP.."/colors.spec.lua")
     dofile(MP.."/voxelmanip.spec.lua")
     dofile(MP.."/limits.spec.lua")

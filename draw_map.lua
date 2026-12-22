@@ -5,6 +5,7 @@ function isogen.draw_map(pos1, pos2, opts)
     pos1, pos2 = vector.sort(pos1, pos2)
 
     minetest.load_area(pos1, pos2)
+    pos2, get_node = isogen.rotate_view(pos1, pos2, get_node, opts.rotation)
 
     local height = pos2.z - pos1.z + 1
     local width = pos2.x - pos1.x + 1

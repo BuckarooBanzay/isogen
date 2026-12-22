@@ -25,6 +25,7 @@ function isogen.draw(pos1, pos2, opts)
     local min, max = vector.sort(pos1, pos2)
 
     minetest.load_area(min, max)
+    max, get_node = isogen.rotate_view(min, max, get_node, opts.rotation)
 
     local size = vector.add(vector.subtract(max, min), 1)
     local width, height = isogen.calculate_image_size(size, cube_len)
