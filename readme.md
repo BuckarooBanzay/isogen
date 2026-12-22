@@ -5,7 +5,6 @@
 ![](https://github.com/buckaroobanzay/isogen/workflows/test/badge.svg)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](license.txt)
 [![Download](https://img.shields.io/badge/Download-ContentDB-blue.svg)](https://content.minetest.net/packages/buckaroobanzay/isogen)
-[![Coverage Status](https://coveralls.io/repos/github/BuckarooBanzay/isogen/badge.svg?branch=master)](https://coveralls.io/github/BuckarooBanzay/isogen?branch=master)
 
 
 Generate isometric images from ingame builds
@@ -60,7 +59,7 @@ local pos2 = vector.new(16,16,16) -- NOTE: larger regions require more memory
 local opts = { -- optional
     rotation = 0, -- optional: 0, 90, 180 or 270 degrees, see: "Commands"
     cube_len = 24, -- optional: multiple of 4 and greater than 4 pixels
-    enable_transparency = false, -- optional/experimental: enable transparency
+    enable_transparency = false, -- optional: enable transparency
     get_node = my_get_node -- optional: custom get_node(pos) function, reads from the map with a voxelmanip if not set
 }
 

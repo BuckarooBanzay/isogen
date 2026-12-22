@@ -8,5 +8,6 @@ jobs:
     - uses: buckaroobanzay/mtt@main
       with:
         modname: isogen
-        enable_coverage: "true"
-    - uses: coverallsapp/github-action@v1
+        git_dependencies: |
+          https://github.com/BuckarooBanzay/mtt
+          https://github.com/Uberi/Minetest-WorldEdit

@@ -11,3 +11,4 @@ services:
      INPUT_GIT_GAME_REPO: "https://github.com/minetest/minetest_game"
      INPUT_GIT_DEPENDENCIES: |
       https://github.com/BuckarooBanzay/mtt
+      https://github.com/Uberi/Minetest-WorldEdit
