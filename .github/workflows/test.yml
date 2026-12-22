@@ -11,3 +11,4 @@ jobs:
         git_dependencies: |
           https://github.com/BuckarooBanzay/mtt
           https://github.com/Uberi/Minetest-WorldEdit
+          https://github.com/minetest-mods/moreblocks

@@ -12,3 +12,4 @@ services:
      INPUT_GIT_DEPENDENCIES: |
       https://github.com/BuckarooBanzay/mtt
       https://github.com/Uberi/Minetest-WorldEdit
+      https://github.com/minetest-mods/moreblocks

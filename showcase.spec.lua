@@ -1,4 +1,4 @@
--- builds a small scene and renders it from all sides
+-- builds a small scene and renders it from all sides, needs the "moreblocks" mod
 -- results in the world-directory (copied to the "showcase" folder of this repository):
 -- * showcase_{0,90,180,270}.png
 -- * showcase.we (only if the "worldedit" mod is available)
@@ -10,18 +10,18 @@ local pos2 = vector.subtract(vector.add(pos1, size), 1)
 mtt.emerge_area(pos1, pos2)
 
 -- all positions are relative to pos1: x=east, y=up, z=north
-local function set(x, y, z, name)
+local function set(x, y, z, name, param2)
     assert(x >= 0 and y >= 0 and z >= 0 and x < size.x and y < size.y and z < size.z, "out of bounds")
     assert(name == "air" or isogen.get_color(name), "no color for " .. name)
-    minetest.set_node(vector.add(pos1, vector.new(x, y, z)), { name = name })
+    minetest.set_node(vector.add(pos1, vector.new(x, y, z)), { name = name, param2 = param2 })
 end
 
 -- "name" can be a nodename or a function(x, y, z)
-local function fill(x1, y1, z1, x2, y2, z2, name)
+local function fill(x1, y1, z1, x2, y2, z2, name, param2)
     for x=x1,x2 do
         for y=y1,y2 do
             for z=z1,z2 do
-                set(x, y, z, type(name) == "function" and name(x, y, z) or name)
+                set(x, y, z, type(name) == "function" and name(x, y, z) or name, param2)
             end
         end
     end
@@ -40,6 +40,11 @@ local function build_ground()
     fill(0, 2, 0, 27, 2, 27, "default:dirt_with_grass")
     -- path to the door
     fill(13, 2, 0, 14, 2, 9, mix("default:gravel", "default:cobble", 4))
+    -- microblock posts along the path
+    for z=0,6,2 do
+        set(12, 3, z, "moreblocks:micro_stonebrick")
+        set(15, 3, z, "moreblocks:micro_stonebrick")
+    end
 
     -- pond in the south-east
     for x=15,27 do
@@ -52,6 +57,8 @@ local function build_ground()
             end
         end
     end
+    -- jetty
+    fill(17, 3, 5, 21, 3, 5, "moreblocks:slab_junglewood_2")
 end
 
 local function build_house()
@@ -75,8 +82,8 @@ local function build_house()
 
     -- gable roof with closed gables
     for i=0,4 do
-        fill(8, 7+i, 9+i, 19, 7+i, 9+i, "default:acacia_wood")
-        fill(8, 7+i, 18-i, 19, 7+i, 18-i, "default:acacia_wood")
+        fill(8, 7+i, 9+i, 19, 7+i, 9+i, "moreblocks:slope_acacia_wood", 0)
+        fill(8, 7+i, 18-i, 19, 7+i, 18-i, "moreblocks:slope_acacia_wood", 2)
         if i > 0 and i < 4 then
             fill(9, 7+i, 10+i, 9, 7+i, 17-i, "default:pine_wood")
             fill(18, 7+i, 10+i, 18, 7+i, 17-i, "default:pine_wood")
@@ -85,7 +92,7 @@ local function build_house()
 
     -- chimney on the east side
     fill(19, 3, 15, 20, 13, 16, mix("default:cobble", "default:stonebrick", 3))
-    fill(19, 14, 15, 20, 14, 16, "default:brick")
+    fill(19, 14, 15, 20, 14, 16, "moreblocks:slab_brick")
 end
 
 local function build_tower()
@@ -95,16 +102,36 @@ local function build_tower()
 
     -- platform and battlements
     fill(1, 17, 19, 8, 17, 26, "default:stonebrick")
+    -- supported by upside-down stairs
+    fill(2, 16, 19, 7, 16, 19, "moreblocks:stair_stonebrick", 20) -- south
+    fill(8, 16, 20, 8, 16, 25, "moreblocks:stair_stonebrick", 21) -- east
+    fill(2, 16, 26, 7, 16, 26, "moreblocks:stair_stonebrick", 22) -- north
+    fill(1, 16, 20, 1, 16, 25, "moreblocks:stair_stonebrick", 23) -- west
+    set(1, 16, 19, "moreblocks:stair_stonebrick_outer", 20)
+    set(8, 16, 19, "moreblocks:stair_stonebrick_outer", 21)
+    set(8, 16, 26, "moreblocks:stair_stonebrick_outer", 22)
+    set(1, 16, 26, "moreblocks:stair_stonebrick_outer", 23)
     for i=0,7 do
         if i % 7 == 0 or i % 3 ~= 0 then
             set(1+i, 18, 19, wall(i, 0, 0))
             set(1+i, 18, 26, wall(i, 0, 1))
             set(1, 18, 19+i, wall(i, 0, 2))
             set(8, 18, 19+i, wall(i, 0, 3))
+        else
+            -- lower parts between the battlements
+            set(1+i, 18, 19, "moreblocks:slab_sandstonebrick")
+            set(1+i, 18, 26, "moreblocks:slab_sandstonebrick")
+            set(1, 18, 19+i, "moreblocks:slab_sandstonebrick")
+            set(8, 18, 19+i, "moreblocks:slab_sandstonebrick")
         end
     end
     fill(4, 18, 22, 5, 18, 23, "default:stonebrick")
-    fill(4, 19, 22, 5, 20, 23, "default:goldblock")
+    fill(4, 19, 22, 5, 19, 23, "default:goldblock")
+    -- pyramid
+    set(5, 20, 22, "moreblocks:slope_goldblock_outer", 0)
+    set(4, 20, 22, "moreblocks:slope_goldblock_outer", 1)
+    set(4, 20, 23, "moreblocks:slope_goldblock_outer", 2)
+    set(5, 20, 23, "moreblocks:slope_goldblock_outer", 3)
 
     -- different banner on each side
     fill(4, 9, 20, 5, 14, 20, "wool:red") -- south
@@ -117,7 +144,7 @@ end
 
 local function build_field()
     -- wheat in the north-east
-    fill(18, 3, 20, 26, 3, 26, "default:wood")
+    fill(18, 3, 20, 26, 3, 26, "moreblocks:slab_wood")
     fill(19, 3, 21, 25, 3, 25, "air")
     for x=19,25 do
         if x == 22 then

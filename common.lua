@@ -40,12 +40,14 @@ function isogen.get_cube_position(center_x, center_y, cube_len, _, pos)
     return x, y
 end
 
-function isogen.probe_position(min, max, pos, ipos, list, get_node, skip_alpha)
+-- get_shape(node) is optional: returns the shape of the node or nil if it is a full cube
+function isogen.probe_position(min, max, pos, ipos, list, get_node, skip_alpha, get_shape)
     while vector.in_area(pos, min, max) do
         local node = get_node(pos)
         local color = isogen.get_color(node)
         if color and color.a ~= 0 then
             -- visible node
+            local shape = get_shape and get_shape(node)
             local rel_pos = vector.subtract(pos, min)
             local rel_max = vector.subtract(max, min)
             local order =
@@ -57,11 +59,12 @@ function isogen.probe_position(min, max, pos, ipos, list, get_node, skip_alpha)
                 pos = pos,
                 color = color,
                 order = order,
-                node = node
+                node = node,
+                shape = shape
             })
 
-            if not color.a or color.a == 255 or skip_alpha then
-                -- solid color or skip-param set
+            if not shape and (not color.a or color.a == 255 or skip_alpha) then
+                -- full cube with a solid color or skip-param set
                 break
             end
         end

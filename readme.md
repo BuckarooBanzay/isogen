@@ -46,6 +46,14 @@ Supported node-colors:
 * `mapcolor` node definition
 * `colors.txt` file in the world-directory (if found)
 
+# Shapes
+
+Isometric images show the shape of the following nodes, everything else is drawn as a full cube:
+* nodes with a `fixed` nodebox (stairs, slabs, `moreblocks` panels and microblocks, etc), except wallmounted ones
+* `moreblocks` slopes (drawn with small steps)
+
+**NOTE**: details smaller than a pixel are not visible, use a `cube_len` of 48 or more for thin shapes (1/16 of a node)
+
 # Api
 
 ## `isogen.draw(pos1, pos2, opts?)`
@@ -60,6 +68,7 @@ local opts = { -- optional
     rotation = 0, -- optional: 0, 90, 180 or 270 degrees, see: "Commands"
     cube_len = 24, -- optional: multiple of 4 and greater than 4 pixels
     enable_transparency = false, -- optional: enable transparency
+    cubes_only = false, -- optional: draw all nodes as full cubes, see: "Shapes"
     get_node = my_get_node -- optional: custom get_node(pos) function, reads from the map with a voxelmanip if not set
 }
 

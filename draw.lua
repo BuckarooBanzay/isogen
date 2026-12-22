@@ -35,25 +35,27 @@ function isogen.draw(pos1, pos2, opts)
     local ipos = vector.new(1, -1, 1)
     local list = {}
     local skip_alpha = not opts.enable_transparency
+    local get_shape = not opts.cubes_only and isogen.get_shape or nil
+    local get_sprite = isogen.create_sprite_cache(cube_len, opts.rotation)
 
     -- top layer
     for x=min.x, max.x do
         for z=min.z, max.z do
-            isogen.probe_position(min, max, vector.new(x, max.y, z), ipos, list, get_node, skip_alpha)
+            isogen.probe_position(min, max, vector.new(x, max.y, z), ipos, list, get_node, skip_alpha, get_shape)
         end
     end
 
     -- left layer (without top stride)
     for x=min.x, max.x do
         for y=min.y, max.y-1 do
-            isogen.probe_position(min, max, vector.new(x, y, min.z), ipos, list, get_node, skip_alpha)
+            isogen.probe_position(min, max, vector.new(x, y, min.z), ipos, list, get_node, skip_alpha, get_shape)
         end
     end
 
     -- right layer (without top and left stride)
     for z=min.z+1, max.z do
         for y=min.y, max.y-1 do
-            isogen.probe_position(min, max, vector.new(min.x, y, z), ipos, list, get_node, skip_alpha)
+            isogen.probe_position(min, max, vector.new(min.x, y, z), ipos, list, get_node, skip_alpha, get_shape)
         end
     end
 
@@ -72,7 +74,13 @@ function isogen.draw(pos1, pos2, opts)
         assert(color.r, "red component not found in color for node '" .. entry.node.name .. "'")
         assert(color.g, "green component not found in color for node '" .. entry.node.name .. "'")
         assert(color.b, "blue component not found in color for node '" .. entry.node.name .. "'")
-        isogen.draw_cube(canvas, cube_len, x, y, color, color_adjust(color, -10), color_adjust(color, 10))
+        local right_color, top_color = color_adjust(color, -10), color_adjust(color, 10)
+        if entry.shape then
+            local sprite = get_sprite(entry.shape, entry.node.param2)
+            isogen.draw_sprite(canvas, sprite, x, y, color, right_color, top_color)
+        else
+            isogen.draw_cube(canvas, cube_len, x, y, color, right_color, top_color)
+        end
     end
 
     return canvas:png()
