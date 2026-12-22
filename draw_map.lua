@@ -1,7 +1,7 @@
 
 function isogen.draw_map(pos1, pos2, opts)
     opts = opts or {}
-    local get_node = opts.get_node or minetest.get_node
+    local get_node = opts.get_node or isogen.create_cached_get_node()
     pos1, pos2 = vector.sort(pos1, pos2)
 
     minetest.load_area(pos1, pos2)

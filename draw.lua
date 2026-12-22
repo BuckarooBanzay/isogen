@@ -21,7 +21,7 @@ end
 function isogen.draw(pos1, pos2, opts)
     opts = opts or {}
     local cube_len = opts.cube_len or 24
-    local get_node = opts.get_node or minetest.get_node
+    local get_node = opts.get_node or isogen.create_cached_get_node()
     local min, max = vector.sort(pos1, pos2)
 
     minetest.load_area(min, max)

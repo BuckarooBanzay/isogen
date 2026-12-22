@@ -14,18 +14,26 @@ Generate isometric images from ingame builds
 
 # Commands
 
-If the `worldedit` mod is present you can use the following command to render the current we-region to a png-file:
+If the `worldedit` mod is present you can use the following commands to render the current we-region to a png-file in the world-directory:
 
-```
-//isogen [filename]
-```
+* `//isogen [filename]` renders an isometric image
+* `//isogen_map [filename]` renders a top-down map
 
-**NOTE**: larger regions require more memory
+The filename is specified without the `.png` extension and can only contain letters, digits, `_`, `-` and `.`
+
+**NOTE**: larger regions require more memory and block the server while rendering, see the limits below
+
+# Settings
+
+Size limits for the chat commands (a value of `0` disables the limit). The api functions are not limited.
+
+* `isogen_max_volume` maximum number of nodes in the region (default: `4000000`)
+* `isogen_max_pixels` maximum number of pixels in the resulting image (default: `16000000`)
 
 # Colors
 
 Supported node-colors:
-* colors.txt files in the `/colors` directory
+* `*.txt` files in the `/colors` directory
 * palette-support for `unifieddyes_palette_extended`
 * `mapcolor` node definition
 * `colors.txt` file in the world-directory (if found)
@@ -43,7 +51,7 @@ local pos2 = vector.new(16,16,16) -- NOTE: larger regions require more memory
 local opts = { -- optional
     cube_len = 24, -- optional: multiple of 4 and greater than 4 pixels
     enable_transparency = false, -- optional/experimental: enable transparency
-    get_node = minetest.get_node -- optional: the get_node() function to use
+    get_node = my_get_node -- optional: custom get_node(pos) function, reads from the map with a voxelmanip if not set
 }
 
 -- render and save to world-directory
@@ -61,7 +69,7 @@ Example:
 local pos1 = vector.new(0,0,0)
 local pos2 = vector.new(16,16,16) -- NOTE: larger regions require more memory
 local opts = { -- optional
-    get_node = minetest.get_node -- optional: the get_node() function to use
+    get_node = my_get_node -- optional: custom get_node(pos) function, reads from the map with a voxelmanip if not set
 }
 
 -- render and save to world-directory
@@ -78,11 +86,24 @@ Example:
 ```lua
 -- create a canvas, draw a pixel on the coords 0,0 and save the png to the world-directory
 local c = isogen.create_canvas(240, 160)
-c:set_pixel(0, 0, { r=255, g=0, b=0, a=0 })
+c:set_pixel(0, 0, { r=255, g=0, b=0, a=255 })
 
 local png = c:png()
 local path = minetest.get_worldpath() .. "/iso.png"
 minetest.safe_file_write(path, png)
+```
+
+## `isogen.save_png(filename, create_png)`
+
+Saves a png to the world-directory and returns `success, message`.
+The `create_png` function has to return the png data and is only called if the filename is valid (see: [Commands](#commands))
+
+Example:
+```lua
+-- saves to "iso.png" in the world-directory
+local success, message = isogen.save_png("iso", function()
+    return isogen.draw(pos1, pos2)
+end)
 ```
 
 # License

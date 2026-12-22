@@ -1,0 +1,5 @@
+# Maximum number of nodes in a region for the chat commands, 0 disables the limit
+isogen_max_volume (Maximum region volume) int 4000000 0
+
+# Maximum number of pixels in the resulting image for the chat commands, 0 disables the limit
+isogen_max_pixels (Maximum image pixels) int 16000000 0
