@@ -27,4 +27,5 @@ if minetest.get_modpath("mtt") and mtt.enabled then
     dofile(MP.."/draw_map.spec.lua")
     dofile(MP.."/draw.spec.lua")
     dofile(MP.."/save_png.spec.lua")
+    dofile(MP.."/showcase.spec.lua")
 end
