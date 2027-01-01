@@ -20,6 +20,9 @@ mtt.register("get_color", function(callback)
 
     assert(isogen.get_color("scifi_nodes:rock"))
     assert(isogen.get_color("pick_and_place:handle"))
+    assert(isogen.get_color("super_sam:stone"))
+    assert(isogen.get_color("super_sam:slab_clay_red"))
+    assert(isogen.get_color("super_sam:water_source").a == 128)
 
     callback();
 end)
